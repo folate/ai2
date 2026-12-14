@@ -1,0 +1,11 @@
+<div style="margin-top: 1em">
+  <input style="margin:0;" type="text" #field><button style="margin-left: 0.25em" (click)="add(field.value);field.value='';">dodaj</button>
+  <p style="margin: 0">Wartości list:</p>
+  <ul style="margin-top: 0">
+    @for (item of list; track $index) {
+      <li>
+        <span style="margin-right: 0.5em">{{item}}</span><a href="#" (click)="remove($index);$event.preventDefault()">usun</a>
+      </li>
+    }
+  </ul>
+</div>

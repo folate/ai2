@@ -1,0 +1,8 @@
+<h2>Lokalizacje</h2>
+<ul>
+  @for (location of locations; track location.id) {
+    <li>
+      <a routerLink="/details/{{ location.id }}">{{ location.city }}, {{ location.country }}</a>
+    </li>
+  }
+</ul>
