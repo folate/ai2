@@ -1,0 +1,28 @@
+<h2>Lokalizacje</h2>
+
+<!--<div class="cards">-->
+<!--  @for (location of locations; track location.id) {-->
+<!--    <mat-card appearance="raised">-->
+<!--      <mat-card-header>-->
+<!--        <mat-card-title>{{ location.city }}</mat-card-title>-->
+<!--        <mat-card-subtitle>{{ location.country }}</mat-card-subtitle>-->
+<!--      </mat-card-header>-->
+<!--      <mat-card-content>-->
+<!--        <p>{{ location.latitude }}, {{ location.longitude }}</p>-->
+<!--      </mat-card-content>-->
+<!--      <mat-card-actions>-->
+<!--        <a matButton="filled" [routerLink]="['/details', location.id]">Zobacz pomiary</a>-->
+<!--      </mat-card-actions>-->
+<!--    </mat-card>-->
+<!--  }-->
+<!--</div>-->
+
+<mat-nav-list>
+  @for (location of locations; track location.id) {
+    <a mat-list-item [routerLink]="['/details', location.id]">
+      <mat-icon matListItemIcon fontSet="material-symbols-outlined">location_on</mat-icon>
+      <span matListItemTitle>{{ location.city }}</span>
+      <span matListItemLine>{{ location.country }}</span>
+    </a>
+  }
+</mat-nav-list>

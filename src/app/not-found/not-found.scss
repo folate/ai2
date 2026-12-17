@@ -1,0 +1,22 @@
+.not-found {
+  max-width: 480px;
+  margin: 48px auto;
+  text-align: center;
+}
+
+.code {
+  font: var(--mat-sys-display-large);
+  font-size: 96px;
+  line-height: 1;
+  color: var(--mat-sys-error);
+}
+
+h2 {
+  font: var(--mat-sys-headline-medium);
+  margin: 16px 0 8px;
+}
+
+p {
+  margin: 0 0 24px;
+  overflow-wrap: anywhere;
+}
