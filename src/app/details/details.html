@@ -1,0 +1,72 @@
+@if (location(); as loc) {
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>{{ loc.city }}, {{ loc.country }}</mat-card-title>
+      <mat-card-subtitle>{{ loc.latitude }}, {{ loc.longitude }}</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      @if (measurements().length > 0) {
+        <table mat-table [dataSource]="measurements()">
+          <ng-container matColumnDef="date">
+            <th mat-header-cell *matHeaderCellDef>Data</th>
+            <td mat-cell *matCellDef="let m">{{ m.date | date: 'dd.MM.yyyy' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="celsius">
+            <th mat-header-cell *matHeaderCellDef>Temperatura</th>
+            <td mat-cell *matCellDef="let m" [class.cold]="m.celsius < 0">
+              {{ m.celsius | number: '1.1-1' }} °C
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+      } @else {
+        <p>brak pomiarów dla tej lokalizacji</p>
+      }
+    </mat-card-content>
+    <mat-card-actions>
+      <a matButton="outlined" routerLink="/">Powrót do listy</a>
+    </mat-card-actions>
+  </mat-card>
+} @else if (error(); as e) {
+  <p>{{ e }}</p>
+} @else {
+  <p>ładowanie…</p>
+}
+
+<!--@if (location(); as loc) {-->
+<!--  <mat-card appearance="raised">-->
+<!--    <mat-card-header>-->
+<!--      <mat-card-title>{{ loc.city }}, {{ loc.country }}</mat-card-title>-->
+<!--      <mat-card-subtitle>{{ loc.latitude }}, {{ loc.longitude }}</mat-card-subtitle>-->
+<!--    </mat-card-header>-->
+<!--    <mat-card-content>-->
+<!--      @if (measurements().length > 0) {-->
+<!--        <table>-->
+<!--          <thead>-->
+<!--          <tr>-->
+<!--            <th>data</th>-->
+<!--            <th>temperatura</th>-->
+<!--          </tr>-->
+<!--          </thead>-->
+<!--          <tbody>-->
+<!--            @for (m of measurements(); track m.id) {-->
+<!--              <tr>-->
+<!--                <td>{{ m.date | date: 'dd.MM.yyyy' }}</td>-->
+<!--                <td>{{ m.celsius | number: '1.1-1' }} °C</td>-->
+<!--              </tr>-->
+<!--            }-->
+<!--          </tbody>-->
+<!--        </table>-->
+<!--      } @else {-->
+<!--        <p>brak pomiarów dla tej lokalizacji</p>-->
+<!--      }-->
+<!--    </mat-card-content>-->
+<!--    <mat-card-actions>-->
+<!--      <a matButton="filled" routerLink="/">Powrót do listy</a>-->
+<!--    </mat-card-actions>-->
+<!--  </mat-card>-->
+
+<!--} @else {-->
+<!--  <p>nie znaleziono lokalizacji o podanym id</p>-->
+<!--}-->

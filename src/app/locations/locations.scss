@@ -1,0 +1,13 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.cards p {
+  margin: 16px 0 8px;
+}
+
+.cards mat-card-actions {
+  padding: 8px 16px 16px;
+}
